@@ -1,5 +1,5 @@
 import type { DefaultSession } from "next-auth";
-import type { Role } from "@/generated/prisma/enums";
+type Role = "GUEST" | "MEMBER" | "ADMIN";
 
 declare module "next-auth" {
   interface Session {

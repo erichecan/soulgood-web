@@ -1,19 +1,19 @@
-import { prisma } from "@/lib/db/prisma";
+import { getPrisma } from "@/lib/db/prisma";
 
-export function listBlogPosts() {
-  return prisma.blogPost.findMany({ orderBy: { createdAt: "desc" } });
+export async function listBlogPosts() {
+  return (await getPrisma()).blogPost.findMany({ orderBy: { createdAt: "desc" } });
 }
 
-export function listPublishedBlogPosts() {
-  return prisma.blogPost.findMany({ orderBy: { publishedAt: "desc" } });
+export async function listPublishedBlogPosts() {
+  return (await getPrisma()).blogPost.findMany({ orderBy: { publishedAt: "desc" } });
 }
 
-export function getBlogPost(id: string) {
-  return prisma.blogPost.findUnique({ where: { id } });
+export async function getBlogPost(id: string) {
+  return (await getPrisma()).blogPost.findUnique({ where: { id } });
 }
 
-export function getBlogPostBySlug(slug: string) {
-  return prisma.blogPost.findUnique({ where: { slug } });
+export async function getBlogPostBySlug(slug: string) {
+  return (await getPrisma()).blogPost.findUnique({ where: { slug } });
 }
 
 export type BlogPostInput = {
@@ -27,14 +27,14 @@ export type BlogPostInput = {
   publishedAt: Date | null;
 };
 
-export function createBlogPost(input: BlogPostInput) {
-  return prisma.blogPost.create({ data: input });
+export async function createBlogPost(input: BlogPostInput) {
+  return (await getPrisma()).blogPost.create({ data: input });
 }
 
-export function updateBlogPost(id: string, input: BlogPostInput) {
-  return prisma.blogPost.update({ where: { id }, data: input });
+export async function updateBlogPost(id: string, input: BlogPostInput) {
+  return (await getPrisma()).blogPost.update({ where: { id }, data: input });
 }
 
-export function deleteBlogPost(id: string) {
-  return prisma.blogPost.delete({ where: { id } });
+export async function deleteBlogPost(id: string) {
+  return (await getPrisma()).blogPost.delete({ where: { id } });
 }

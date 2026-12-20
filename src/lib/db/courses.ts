@@ -1,19 +1,19 @@
-import { prisma } from "@/lib/db/prisma";
+import { getPrisma } from "@/lib/db/prisma";
 
-export function listCourses() {
-  return prisma.course.findMany({ orderBy: { createdAt: "desc" } });
+export async function listCourses() {
+  return (await getPrisma()).course.findMany({ orderBy: { createdAt: "desc" } });
 }
 
-export function listPublishedCourses() {
-  return prisma.course.findMany({ orderBy: { publishedAt: "desc" } });
+export async function listPublishedCourses() {
+  return (await getPrisma()).course.findMany({ orderBy: { publishedAt: "desc" } });
 }
 
-export function getCourse(id: string) {
-  return prisma.course.findUnique({ where: { id } });
+export async function getCourse(id: string) {
+  return (await getPrisma()).course.findUnique({ where: { id } });
 }
 
-export function getCourseBySlug(slug: string) {
-  return prisma.course.findUnique({ where: { slug } });
+export async function getCourseBySlug(slug: string) {
+  return (await getPrisma()).course.findUnique({ where: { slug } });
 }
 
 export type CourseInput = {
@@ -31,14 +31,14 @@ export type CourseInput = {
   publishedAt: Date | null;
 };
 
-export function createCourse(input: CourseInput) {
-  return prisma.course.create({ data: input });
+export async function createCourse(input: CourseInput) {
+  return (await getPrisma()).course.create({ data: input });
 }
 
-export function updateCourse(id: string, input: CourseInput) {
-  return prisma.course.update({ where: { id }, data: input });
+export async function updateCourse(id: string, input: CourseInput) {
+  return (await getPrisma()).course.update({ where: { id }, data: input });
 }
 
-export function deleteCourse(id: string) {
-  return prisma.course.delete({ where: { id } });
+export async function deleteCourse(id: string) {
+  return (await getPrisma()).course.delete({ where: { id } });
 }

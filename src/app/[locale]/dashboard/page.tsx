@@ -4,7 +4,7 @@ import { getPathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { auth, signOut } from "@/lib/auth";
-import { prisma } from "@/lib/db/prisma";
+import { getPrisma } from "@/lib/db/prisma";
 import type { Locale } from "@/i18n/routing";
 
 export default async function DashboardPage({ params }: PageProps<"/[locale]/dashboard">) {
@@ -17,6 +17,7 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/das
 
   const t = await getTranslations("Dashboard");
 
+  const prisma = await getPrisma();
   const [subscriptions, enrollments] = await Promise.all([
     prisma.membershipSubscription.findMany({ where: { userId: session.user.id } }),
     prisma.enrollment.findMany({

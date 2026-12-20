@@ -4,21 +4,11 @@
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+  runtime  = "cloudflare"
 }
 
 datasource db {
-  provider = "postgresql"
-}
-
-enum Role {
-  GUEST
-  MEMBER
-  ADMIN
-}
-
-enum MemberTier {
-  NORMAL
-  VIP
+  provider = "sqlite"
 }
 
 model User {
@@ -28,7 +18,7 @@ model User {
   passwordHash  String? // 邮箱密码登录；迁移用户首次登录需重设密码
   needsReset    Boolean   @default(false) // WP 迁移账号首次登录强制重设密码
   googleId      String?   @unique // Gmail 一键登录
-  role          Role      @default(GUEST)
+  role          String    @default("GUEST")
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -41,7 +31,7 @@ model MembershipSubscription {
   id        String     @id @default(cuid())
   userId    String
   user      User       @relation(fields: [userId], references: [id])
-  tier      MemberTier
+  tier      String
   status    String // active / expired / cancelled
   startedAt DateTime
   expiresAt DateTime?
@@ -58,8 +48,8 @@ model Course {
   descriptionZh     String?
   whatYoullLearnEn  String?
   whatYoullLearnZh  String?
-  price             Decimal
-  compareAtPrice    Decimal?
+  price             Float
+  compareAtPrice    Float?
   level             String?
   thumbnailUrl      String?
   publishedAt       DateTime?
@@ -109,7 +99,7 @@ model Coupon {
   id            String    @id @default(cuid())
   code          String    @unique
   discountType  String // percentage / fixed
-  discountValue Decimal
+  discountValue Float
   appliesTo     String // course / membership / all
   expiresAt     DateTime?
   usageLimit    Int?

@@ -1,9 +1,9 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
-import { prisma } from "@/lib/db/prisma";
+import { getPrisma } from "@/lib/db/prisma";
 import { createGoogleUser, findUserByEmail, linkGoogleAccount, verifyPassword } from "@/lib/db/users";
-import type { Role } from "@/generated/prisma/enums";
+type Role = "GUEST" | "MEMBER" | "ADMIN";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
@@ -57,7 +57,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async jwt({ token, user }) {
       if (user?.email) {
-        const dbUser = await prisma.user.findUnique({ where: { email: user.email } });
+        const dbUser = await (await getPrisma()).user.findUnique({ where: { email: user.email } });
         if (dbUser) {
           return { ...token, userId: dbUser.id, role: dbUser.role };
         }

@@ -13,8 +13,8 @@ export function localizeCourse(course: Course, locale: Locale) {
     description: (locale === "zh-hans" ? course.descriptionZh : course.descriptionEn) ?? "",
     whatYoullLearn: (locale === "zh-hans" ? course.whatYoullLearnZh : course.whatYoullLearnEn) ?? "",
     level: course.level ?? "",
-    price: course.price.toNumber(),
-    compareAtPrice: course.compareAtPrice ? course.compareAtPrice.toNumber() : undefined,
+    price: course.price,
+    compareAtPrice: course.compareAtPrice ? course.compareAtPrice : undefined,
     image: course.thumbnailUrl ?? "",
   };
 }

@@ -1,11 +1,11 @@
-import { prisma } from "@/lib/db/prisma";
+import { getPrisma } from "@/lib/db/prisma";
 
-export function listCoupons() {
-  return prisma.coupon.findMany({ orderBy: { createdAt: "desc" } });
+export async function listCoupons() {
+  return (await getPrisma()).coupon.findMany({ orderBy: { createdAt: "desc" } });
 }
 
-export function getCoupon(id: string) {
-  return prisma.coupon.findUnique({ where: { id } });
+export async function getCoupon(id: string) {
+  return (await getPrisma()).coupon.findUnique({ where: { id } });
 }
 
 export type CouponInput = {
@@ -17,14 +17,14 @@ export type CouponInput = {
   usageLimit: number | null;
 };
 
-export function createCoupon(input: CouponInput) {
-  return prisma.coupon.create({ data: input });
+export async function createCoupon(input: CouponInput) {
+  return (await getPrisma()).coupon.create({ data: input });
 }
 
-export function updateCoupon(id: string, input: CouponInput) {
-  return prisma.coupon.update({ where: { id }, data: input });
+export async function updateCoupon(id: string, input: CouponInput) {
+  return (await getPrisma()).coupon.update({ where: { id }, data: input });
 }
 
-export function deleteCoupon(id: string) {
-  return prisma.coupon.delete({ where: { id } });
+export async function deleteCoupon(id: string) {
+  return (await getPrisma()).coupon.delete({ where: { id } });
 }
