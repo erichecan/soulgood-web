@@ -199,10 +199,13 @@
 .editorial-steps p { max-width: 300px; margin: 0; color: #70696f; font-size: 12px; line-height: 1.65; }
 .editorial-newsletter { max-width: 1440px; margin: 0 auto; padding: 75px 5.4%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; }
 .editorial-newsletter h2 { font-size: clamp(34px,4.4vw,58px); }
-.editorial-newsletter form p { max-width: 440px; margin: 0 0 18px; color: #70696f; font-size: 13px; line-height: 1.6; }
+.editorial-newsletter > div:nth-child(2) > p { max-width: 440px; margin: 0 0 18px; color: #70696f; font-size: 13px; line-height: 1.6; }
 .editorial-newsletter input { width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid #a9a1a0; background: transparent; font-size: 13px; }
 .editorial-newsletter button { margin-top: 14px; padding: 0 0 8px; border-bottom: 1px solid #867b82; background: transparent; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .editorial-newsletter button:disabled { opacity: .6; }
+.newsletter-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; color: #625a62; font-size: 12px; line-height: 1.5; }
+.newsletter-consent input { width: 17px; height: 17px; flex: none; margin: 2px 0 0; }
+.site-form-honeypot { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
 .editorial-filter-row { display: flex; flex-wrap: wrap; gap: 26px; margin-bottom: 64px; padding: 13px 0; border-top: 1px solid #aaa3a1; border-bottom: 1px solid #d8d2cf; }
 .editorial-filter-row span { color: #746d73; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .editorial-filter-row .active { color: #302a30; }

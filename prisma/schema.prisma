@@ -119,3 +119,32 @@ model Certificate {
   @@index([userId])
   @@index([courseId])
 }
+
+model FormSubmission {
+  id        String   @id @default(cuid())
+  kind      String
+  topic     String?
+  name      String
+  email     String
+  phone     String?
+  message   String
+  consentAt DateTime
+  ipHash    String
+  createdAt DateTime @default(now())
+  status    String   @default("NEW")
+
+  @@index([kind, createdAt])
+  @@index([ipHash, createdAt])
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  consentAt      DateTime
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+  ipHash         String
+
+  @@index([createdAt])
+  @@index([ipHash, createdAt])
+}

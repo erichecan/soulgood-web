@@ -8,6 +8,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/blogs", label: "Blogs" },
     { href: "/admin/courses", label: "Courses" },
     { href: "/admin/coupons", label: "Coupons" },
+    { href: "/admin/submissions", label: "Submissions" },
+    { href: "/admin/subscribers", label: "Subscribers" },
   ] as const;
 
   return (

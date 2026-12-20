@@ -11,7 +11,7 @@ const footerCopy = {
       { title: "POLICIES", links: [["Privacy", "/privacy"], ["Membership Terms", "/membership-terms"], ["Refunds", "/refunds"], ["Event Guidelines", "/event-guidelines"]] },
     ],
     location: "SOUL GOOD / HAPPY WOMEN'S CLUB · NORTH YORK, TORONTO",
-    note: "Visual concept · event and membership details subject to confirmation",
+    note: "© 2026 Soul Good",
   },
   "zh-hans": {
     lead: <>相聚在一起，<br /><span className="footer-lead-nowrap">美好自然<em>发生。</em></span></>,
@@ -21,7 +21,7 @@ const footerCopy = {
       { title: "相关政策", links: [["隐私政策", "/privacy"], ["会员条款", "/membership-terms"], ["退款政策", "/refunds"], ["活动须知", "/event-guidelines"]] },
     ],
     location: "SOUL GOOD / 快乐女性俱乐部 · 多伦多北约克",
-    note: "视觉概念 · 活动与会员详情以最终确认为准",
+    note: "© 2026 Soul Good",
   },
 } as const;
 
